@@ -12,7 +12,7 @@
 <!-- Primary SEO Meta Tags -->
 <title>Cubiq Launcher - Play Minecraft Java Edition on Android | High Performance, Shaders & Mods</title>
 <meta name="title" content="Cubiq Launcher - Play Minecraft Java Edition on Android | High Performance, Shaders & Mods">
-<meta name="description" content="Download Cubiq Launcher v1.2.0-beta: High-performance Minecraft: Java Edition launcher for Android. Features Java 21 & 25, Fabric, Forge, Iris shaders, Krypton & Kopper Zink Vulkan renderers, and customizable touch controls.">
+<meta name="description" content="Download Cubiq Launcher v1.2.1: High-performance Minecraft: Java Edition launcher for Android. Features Java 21 & 25, Fabric, Forge, Iris shaders, Krypton & Kopper Zink Vulkan renderers, Santa Claus Holiday Theme, 3D Wardrobe, and customizable touch controls.">
 <meta name="keywords" content="Cubiq Launcher, Minecraft Java Android, PojavLauncher alternative, MojoLauncher, Minecraft Java on Phone, Java 25 Minecraft, MobileGlues, LTW, Fabric Android, Forge Android, Minecraft shaders Android, Pojav alternative APK">
 
 <!-- Canonical URL -->
@@ -68,16 +68,9 @@
         "priceCurrency": "USD"
       },
       "description": "Cubiq Launcher is an advanced Minecraft Java Edition launcher for Android featuring Java 25, LTW and MobileGlues graphics layers, Fabric, Forge, Iris shaders, and customizable touch controls.",
-      "softwareVersion": "1.2.0-beta",
-      "downloadUrl": "https://github.com/VivxKumar07/Cubiq-Launcher/releases/download/v1.2.0-beta/Cubiq-1.2.0-beta-arm64-v8a.apk",
-      "screenshot": "https://cubiq.antideploy.app/assets/screenshots/home_play.webp",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "ratingCount": "1250",
-        "bestRating": "5",
-        "worstRating": "1"
-      }
+      "softwareVersion": "1.2.1",
+      "downloadUrl": "https://github.com/VivxKumar07/Cubiq-Launcher/releases/download/v1.2.1/Cubiq-1.2.1-arm64-v8a.apk",
+      "screenshot": "https://cubiq.antideploy.app/assets/screenshots/home_play.webp"
     },
     {
       "@type": "FAQPage",
@@ -245,6 +238,11 @@ button {
   cursor: pointer;
   border: none;
   background: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
 }
 
 /* ========================================================
@@ -1009,25 +1007,28 @@ html, body {
 /* ========================================================
    OFFLINE PROFILE MANAGER (USER'S 2ND IMAGE REQUIREMENT)
    ======================================================== */
-.profile-section {
+/* ========================================================
+   QUICK SETUP & RENDERER GUIDE
+   ======================================================== */
+.setup-section {
   background: var(--bg-alt);
 }
 
-.profile-grid {
+.setup-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 30px;
   margin-top: 36px;
 }
 
-.profile-card {
+.setup-card {
   background: var(--bg-card);
   border: 1px solid var(--border-line);
   border-bottom: 5px solid var(--bg-card-border);
   padding: 30px 26px;
 }
 
-.profile-card h3 {
+.setup-card h3 {
   font-size: 18px;
   font-weight: 900;
   color: var(--text-dark);
@@ -1035,156 +1036,102 @@ html, body {
   text-transform: uppercase;
 }
 
-.profile-sub {
+.setup-sub {
   color: var(--text-muted);
   font-size: 12px;
   line-height: 1.7;
   margin-bottom: 20px;
 }
 
-.profile-label {
-  display: block;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  color: var(--green);
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-
-.profile-input {
-  width: 100%;
-  height: 48px;
-  background: var(--input-bg);
-  border: 2px solid var(--border-line);
-  color: var(--text-dark);
-  padding: 0 14px;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 20px;
-  box-sizing: border-box;
-  outline: none;
-  transition: border-color 0.2s;
-}
-
-.profile-input:focus {
-  border-color: var(--green);
-}
-
-.avatar-selector {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 24px;
-  flex-wrap: wrap;
-}
-
-.avatar-option {
-  width: 52px;
-  height: 52px;
-  background: var(--input-bg);
-  border: 2px solid var(--border-line);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.avatar-option img {
-  width: 36px;
-  height: 36px;
-  image-rendering: pixelated;
-}
-
-.avatar-option:hover {
-  border-color: var(--green);
-  transform: translateY(-2px);
-}
-
-.avatar-option.selected {
-  border-color: var(--green);
-  background: rgba(60, 133, 39, 0.2);
-  border-width: 3px;
-}
-
-.saved-profiles-list {
+.setup-steps {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-height: 320px;
-  overflow-y: auto;
+  gap: 14px;
 }
 
-.saved-profile-item {
+.setup-step {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px;
   background: var(--input-bg);
   border: 1px solid var(--border-line);
-  transition: border-color 0.15s;
 }
 
-.saved-profile-item.active {
-  border-color: var(--green);
-  background: rgba(60, 133, 39, 0.12);
+.setup-step-num {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  background: var(--green);
+  color: #fff;
+  border-bottom: 3px solid #24551a;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 900;
 }
 
-.saved-profile-user {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.saved-profile-user img {
-  width: 32px;
-  height: 32px;
-  image-rendering: pixelated;
-  border: 1px solid var(--green);
-}
-
-.saved-profile-name {
+.setup-step-body strong {
+  display: block;
   font-size: 13px;
   font-weight: 800;
   color: var(--text-dark);
+  margin-bottom: 3px;
 }
 
-.saved-profile-badge {
-  font-size: 10px;
-  color: var(--green);
-  font-weight: 700;
-}
-
-.saved-profile-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.btn-profile-act {
-  padding: 6px 12px;
-  font-size: 10px;
-  font-weight: 900;
-  cursor: pointer;
-  text-transform: uppercase;
-}
-
-.btn-profile-select {
-  background: var(--green);
-  color: white;
-  border-bottom: 2px solid #24551a;
-}
-
-.btn-profile-del {
-  background: #991b1b;
-  color: white;
-  border-bottom: 2px solid #7f1d1d;
-}
-
-.profile-empty {
+.setup-step-body span {
+  font-size: 12px;
+  line-height: 1.6;
   color: var(--text-muted);
+}
+
+.renderer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.renderer-item {
+  padding: 13px 15px;
+  background: var(--input-bg);
+  border: 1px solid var(--border-line);
+  border-left: 4px solid var(--green);
+}
+
+.renderer-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.renderer-item-head strong {
   font-size: 13px;
-  font-style: italic;
-  padding: 20px 0;
+  font-weight: 900;
+  color: var(--text-dark);
+}
+
+.renderer-tag {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  background: rgba(60, 133, 39, 0.16);
+  color: var(--green);
+  border: 1px solid rgba(60, 133, 39, 0.35);
+}
+
+[data-theme="dark"] .renderer-tag {
+  color: #82db5f;
+}
+
+.renderer-item p {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-muted);
 }
 
 /* ========================================================
@@ -1501,7 +1448,7 @@ footer {
   }
 }
 
-@media (max-width: 850px) {
+@media (max-width: 1050px) {
   .navbar {
     padding: 0 16px;
     position: sticky;
@@ -1687,7 +1634,7 @@ footer {
     grid-template-columns: 1fr;
   }
 
-  .about-grid, .profile-grid {
+  .about-grid, .setup-grid {
     grid-template-columns: 1fr;
     gap: 30px;
   }
@@ -1757,13 +1704,13 @@ footer {
   <nav class="nav-links" id="navLinks">
     <a href="#home">HOME</a>
     <a href="#screenshots">SCREENSHOTS</a>
-    <a href="#profile">PROFILES</a>
+    <a href="#setup">SETUP GUIDE</a>
     <a href="#features">FEATURES</a>
     <a href="#about">ABOUT</a>
     <a href="#download">DOWNLOAD</a>
     <a href="#faq">FAQ</a>
     <div class="nav-drawer-actions">
-      <a class="button-primary-big btn-download-link" href="https://github.com/VivxKumar07/Cubiq-Launcher/releases/download/v1.2.0-beta/Cubiq-1.2.0-beta-arm64-v8a.apk">
+      <a class="button-primary-big btn-download-link" href="https://github.com/VivxKumar07/Cubiq-Launcher/releases/download/v1.2.1/Cubiq-1.2.1-arm64-v8a.apk">
         ⬇ DOWNLOAD APK
       </a>
       <div class="nav-drawer-socials">
@@ -1780,6 +1727,11 @@ footer {
   </nav>
 
   <div class="nav-actions">
+    <!-- Sound Toggle Switcher -->
+    <button class="btn-theme-toggle" id="soundToggle" type="button" title="Mute UI click sound" aria-label="Toggle UI click sound" aria-pressed="true">
+      <span id="soundIcon">🔊</span>
+    </button>
+
     <!-- Theme Toggle Switcher -->
     <button class="btn-theme-toggle" id="themeToggle" type="button" title="Switch to Dark Mode" aria-label="Toggle dark/light theme">
       <span id="themeIcon">🌙</span>
@@ -1797,7 +1749,7 @@ footer {
       <span>GitHub</span>
     </a>
 
-    <a class="nav-download btn-download-link nav-desktop-action" href="https://github.com/VivxKumar07/Cubiq-Launcher/releases/download/v1.2.0-beta/Cubiq-1.2.0-beta-arm64-v8a.apk">DOWNLOAD</a>
+    <a class="nav-download btn-download-link nav-desktop-action" href="https://github.com/VivxKumar07/Cubiq-Launcher/releases/download/v1.2.1/Cubiq-1.2.1-arm64-v8a.apk">DOWNLOAD</a>
 
     <!-- Mobile Hamburger Menu Button -->
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
@@ -1827,8 +1779,8 @@ footer {
       <!-- Button hierarchy as requested -->
       <div class="hero-cta-cluster">
         <!-- Big Primary Download Button -->
-        <a href="https://github.com/VivxKumar07/Cubiq-Launcher/releases/download/v1.2.0-beta/Cubiq-1.2.0-beta-arm64-v8a.apk" class="button-primary-big btn-download-link" id="heroDownloadBtn">
-          ⬇ DOWNLOAD CUBIQ (<span class="dynamic-version-tag">v1.2.0-beta</span>)
+        <a href="https://github.com/VivxKumar07/Cubiq-Launcher/releases/download/v1.2.1/Cubiq-1.2.1-arm64-v8a.apk" class="button-primary-big btn-download-link" id="heroDownloadBtn">
+          ⬇ DOWNLOAD CUBIQ (<span class="dynamic-version-tag">v1.2.1</span>)
         </a>
 
         <!-- Sub-row: Join Discord + View Source Code side by side -->
@@ -1855,10 +1807,10 @@ footer {
     <!-- Phone mockup (Fitted 100% inside screen 1 without cutoff) -->
     <div class="hero-mockup-wrap">
       <div class="phone-version-tag" id="phoneVersionBadge">
-        <span class="dot"></span> <span class="dynamic-version-tag">v1.2.0-beta</span> Active Version
+        <span class="dot"></span> <span class="dynamic-version-tag">v1.2.1</span> Active Version
       </div>
 
-      <div class="hero-phone" onclick="openLightbox('assets/screenshots/home_play.webp', 'Cubiq Launcher on Android - Version Selector & Play Screen')">
+      <div class="hero-phone" role="button" tabindex="0" aria-label="Preview Cubiq Launcher Home & Play Screen" onclick="openLightbox('assets/screenshots/home_play.webp', 'Cubiq Launcher on Android - Version Selector & Play Screen')">
         <div class="hero-phone-camera"></div>
         <img src="assets/screenshots/home_play.webp" alt="Cubiq Launcher Android Play Screen" width="562" height="1280" fetchpriority="high" decoding="async">
       </div>
@@ -1995,60 +1947,90 @@ footer {
 <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)">
   <div class="lightbox-content">
     <button class="lightbox-close" onclick="closeLightbox(event)">✕ CLOSE</button>
-    <img id="lightboxImg" src="" alt="Screenshot preview" class="lightbox-img">
+    <img id="lightboxImg" alt="Screenshot preview" class="lightbox-img">
     <div class="lightbox-caption" id="lightboxCaption"></div>
   </div>
 </div>
 
-<!-- OFFLINE PROFILE MANAGER (IMAGE 2 REQUIREMENT) -->
-<section class="section profile-section" id="profile">
+<!-- QUICK SETUP & RENDERER GUIDE -->
+<section class="section setup-section" id="setup">
   <div class="section-inner">
-    <div class="section-label">PERSONALIZE YOUR EXPERIENCE</div>
-    <h2 class="section-title">YOUR PROFILE</h2>
+    <div class="section-label">GETTING STARTED</div>
+    <h2 class="section-title">QUICK SETUP &amp; RENDERER GUIDE</h2>
     <p class="section-description">
-      Create an offline profile for this website. Your profiles are saved securely in your browser.
+      Install Cubiq in under two minutes and pick the right graphics backend for your Android chipset.
     </p>
 
-    <div class="profile-grid">
-      <!-- Left: Create Profile -->
-      <div class="profile-card">
-        <h3>Create a profile</h3>
-        <p class="profile-sub">Choose a username and an avatar to get started.</p>
+    <div class="setup-grid">
+      <!-- Left: 3-Step Install -->
+      <div class="setup-card">
+        <h3>3-Step Installation</h3>
+        <p class="setup-sub">Works on Android 8.0+ phones, tablets, Chromebooks, and 64-bit emulators.</p>
 
-        <label class="profile-label" for="profileUsernameInput">USERNAME</label>
-        <input type="text" id="profileUsernameInput" class="profile-input" placeholder="e.g. CubiqPlayer" maxlength="20">
+        <div class="setup-steps">
+          <div class="setup-step">
+            <div class="setup-step-num">1</div>
+            <div class="setup-step-body">
+              <strong>Download the Right APK</strong>
+              <span>Choose <strong>ARM64-v8a</strong> for modern phones/tablets (Snapdragon, Dimensity, Tensor, Exynos), or <strong>x86_64</strong> for Chromebooks and emulators.</span>
+            </div>
+          </div>
 
-        <label class="profile-label">CHOOSE AN AVATAR</label>
-        <div class="avatar-selector" id="avatarSelector">
-          <div class="avatar-option selected" data-avatar="steve" title="Steve">
-            <img src="assets/avatars/steve.png" alt="Steve Avatar" width="48" height="48" loading="lazy" decoding="async">
+          <div class="setup-step">
+            <div class="setup-step-num">2</div>
+            <div class="setup-step-body">
+              <strong>Sign In &amp; Pick a Version</strong>
+              <span>Log in with your Microsoft account for multiplayer (or Ely.by / offline for singleplayer), then choose vanilla, snapshots, Fabric, Forge, NeoForge, or Quilt.</span>
+            </div>
           </div>
-          <div class="avatar-option" data-avatar="pig" title="Pig">
-            <img src="assets/avatars/pig.png" alt="Pig Avatar" width="48" height="48" loading="lazy" decoding="async">
-          </div>
-          <div class="avatar-option" data-avatar="creeper" title="Creeper">
-            <img src="assets/avatars/creeper.png" alt="Creeper Avatar" width="48" height="48" loading="lazy" decoding="async">
-          </div>
-          <div class="avatar-option" data-avatar="enderman" title="Enderman">
-            <img src="assets/avatars/enderman.png" alt="Enderman Avatar" width="48" height="48" loading="lazy" decoding="async">
-          </div>
-          <div class="avatar-option" data-avatar="alex" title="Alex">
-            <img src="assets/avatars/alex.png" alt="Alex Avatar" width="48" height="48" loading="lazy" decoding="async">
+
+          <div class="setup-step">
+            <div class="setup-step-num">3</div>
+            <div class="setup-step-body">
+              <strong>Allocate RAM &amp; Launch</strong>
+              <span>Set 2–4 GB RAM depending on your device, pick a renderer on the right, and customize your touch HUD or gamepad bindings.</span>
+            </div>
           </div>
         </div>
-
-        <button id="createProfileBtn" class="button-primary-big" style="max-width: 240px; height: 46px;">
-          CREATE PROFILE +
-        </button>
       </div>
 
-      <!-- Right: Saved Profiles -->
-      <div class="profile-card">
-        <h3>Saved profiles</h3>
-        <p class="profile-sub">Choose which offline profile to use on this website.</p>
+      <!-- Right: Renderer Guide -->
+      <div class="setup-card">
+        <h3>Which Renderer Should I Use?</h3>
+        <p class="setup-sub">Select the graphics wrapper in Profile Settings for maximum FPS and shader support.</p>
 
-        <div class="saved-profiles-list" id="savedProfilesList">
-          <div class="profile-empty">No profiles yet. Create your first profile!</div>
+        <div class="renderer-list">
+          <div class="renderer-item">
+            <div class="renderer-item-head">
+              <strong>LTW / Krypton (GLES3)</strong>
+              <span class="renderer-tag">Recommended</span>
+            </div>
+            <p>Best all-around balance for modern Minecraft (1.20–26.x snapshots) and Iris shaders on Snapdragon &amp; Mali GPUs.</p>
+          </div>
+
+          <div class="renderer-item">
+            <div class="renderer-item-head">
+              <strong>MobileGlues</strong>
+              <span class="renderer-tag">Shaders &amp; Mods</span>
+            </div>
+            <p>High-compatibility OpenGL wrapper ideal for heavy Fabric modpacks, Sodium, and shader packs.</p>
+          </div>
+
+          <div class="renderer-item">
+            <div class="renderer-item-head">
+              <strong>Kopper (Vulkan / Zink)</strong>
+              <span class="renderer-tag">Vulkan 1.2+</span>
+            </div>
+            <p>Hardware-accelerated Vulkan translation for newer Adreno/Xclipse GPUs that support Vulkan 1.2+.</p>
+          </div>
+
+          <div class="renderer-item">
+            <div class="renderer-item-head">
+              <strong>GL4ES</strong>
+              <span class="renderer-tag">Legacy / Budget</span>
+            </div>
+            <p>Lightweight OpenGL ES2/3 fallback for older 1.12.2–1.16.5 versions and budget devices.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -2074,15 +2056,15 @@ footer {
         <div class="feature-icon">⚡</div>
         <h3>PERFORMANCE RENDERERS</h3>
         <p>
-          Switch between Krypton Wrapper (GLES3), lightweight GL4ES for budget devices, or Kopper Zink Vulkan for modern chipsets.
+          Switch between LTW / Krypton (GLES3), MobileGlues, lightweight GL4ES for budget devices, or Kopper Zink Vulkan for modern chipsets.
         </p>
       </article>
 
       <article class="feature">
         <div class="feature-icon">▦</div>
-        <h3>MOD LOADER SUPPORT</h3>
+        <h3>MOD LOADER &amp; JAVA 25</h3>
         <p>
-          Run Fabric & Forge ecosystem mods like Sodium, Lithium, and Iris shaders smoothly on 64-bit Android architecture.
+          Full Java 21 &amp; 25 runtime support for 26.x+ snapshots, plus Fabric, Forge, NeoForge, and Quilt mods like Sodium, Lithium, and Iris shaders.
         </p>
       </article>
 
@@ -2090,7 +2072,7 @@ footer {
         <div class="feature-icon">🌍</div>
         <h3>CUSTOM TOUCH CONTROLS</h3>
         <p>
-          Full virtual mobile HUD with customizable D-pad, inventory shortcuts, F3 debug overlay, and physical gamepad support.
+          Full virtual mobile HUD with customizable D-pad, touchpad cursor, inventory shortcuts, F3 debug overlay, and physical gamepad support.
         </p>
       </article>
 
@@ -2098,7 +2080,7 @@ footer {
         <div class="feature-icon">👤</div>
         <h3>ACCOUNT FLEXIBILITY</h3>
         <p>
-          Seamlessly switch between official Microsoft logins for multiplayer and offline player profiles for singleplayer worlds.
+          Seamlessly switch between official Microsoft logins for multiplayer, Ely.by accounts, and offline player profiles for singleplayer worlds.
         </p>
       </article>
 
@@ -2171,7 +2153,7 @@ footer {
         <img src="logo.webp" alt="Cubiq Launcher Logo" width="80" height="80" loading="lazy" decoding="async">
       </div>
 
-      <h3 id="downloadPanelHeading">CUBIQ LAUNCHER <span class="dynamic-version-tag">v1.2.0-beta</span></h3>
+      <h3 id="downloadPanelHeading">CUBIQ LAUNCHER <span class="dynamic-version-tag">v1.2.1</span></h3>
 
       <p>
         Your launcher. Your setup. Your adventure.<br>
@@ -2180,20 +2162,30 @@ footer {
 
       <!-- DYNAMIC DOWNLOAD LINK -->
       <a id="downloadButton"
-         href="https://github.com/VivxKumar07/Cubiq-Launcher/releases/download/v1.2.0-beta/Cubiq-1.2.0-beta-arm64-v8a.apk"
+         href="https://github.com/VivxKumar07/Cubiq-Launcher/releases/download/v1.2.1/Cubiq-1.2.1-arm64-v8a.apk"
          class="button-primary-big btn-download-link">
         DOWNLOAD CUBIQ LAUNCHER
       </a>
 
       <div class="download-small" id="downloadMessage">
-        Primary: <span class="dynamic-apk-name">Cubiq-1.2.0-beta-arm64-v8a.apk</span> · Target: Android 8.0+ (ARM64-v8a)<br>
+        Primary: <span class="dynamic-apk-name">Cubiq-1.2.1-arm64-v8a.apk</span> · Target: Android 8.0+ (ARM64-v8a)<br>
         <div style="margin-top: 8px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; font-size: 0.85rem;">
-          <a href="https://github.com/VivxKumar07/Cubiq-Launcher/releases/download/v1.2.0-beta/Cubiq-1.2.0-beta-armeabi-v7a.apk" class="alt-arch-v7a" style="color: #60A5FA; text-decoration: underline;">32-bit ARM (v7a)</a>
-          <a href="https://github.com/VivxKumar07/Cubiq-Launcher/releases/download/v1.2.0-beta/Cubiq-1.2.0-beta-x86_64.apk" class="alt-arch-x86_64" style="color: #60A5FA; text-decoration: underline;">64-bit x86</a>
-          <a href="https://github.com/VivxKumar07/Cubiq-Launcher/releases/download/v1.2.0-beta/Cubiq-1.2.0-beta-x86.apk" class="alt-arch-x86" style="color: #60A5FA; text-decoration: underline;">32-bit x86</a>
+          <a href="https://github.com/VivxKumar07/Cubiq-Launcher/releases/download/v1.2.1/Cubiq-1.2.1-armeabi-v7a.apk" class="alt-arch-v7a" style="color: #60A5FA; text-decoration: underline;">32-bit ARM (v7a)</a>
+          <a href="https://github.com/VivxKumar07/Cubiq-Launcher/releases/download/v1.2.1/Cubiq-1.2.1-x86_64.apk" class="alt-arch-x86_64" style="color: #60A5FA; text-decoration: underline;">64-bit x86</a>
+          <a href="https://github.com/VivxKumar07/Cubiq-Launcher/releases/download/v1.2.1/Cubiq-1.2.1-x86.apk" class="alt-arch-x86" style="color: #60A5FA; text-decoration: underline;">32-bit x86</a>
         </div>
         <div style="margin-top: 8px;">
-          <a href="https://github.com/VivxKumar07/Cubiq-Launcher/releases" target="_blank" rel="noopener noreferrer">View all releases on GitHub</a>
+          <a id="releaseNotesLink" href="https://github.com/VivxKumar07/Cubiq-Launcher/releases/tag/v1.2.1" target="_blank" rel="noopener noreferrer">Read release notes &amp; view all releases on GitHub</a>
+        </div>
+        <div style="margin-top: 14px; padding: 12px 14px; background: var(--input-bg); border: 1px solid var(--border-line); border-left: 3px solid var(--green); text-align: left; font-size: 11.5px; line-height: 1.65; color: var(--text-muted);">
+          <strong style="color: var(--text-dark); display: block; margin-bottom: 4px;">Release Highlights (<span class="dynamic-version-tag">v1.2.1</span>):</strong>
+          • Customization tab with Santa Claus Holiday Theme, cursor styles &amp; audio effects<br>
+          • 3D Wardrobe with real-time skin previews, 3D animated capes &amp; companion pets<br>
+          • Integrated Horizon Minecraft Rust Edition (v1.3.0) + Bedrock/ZL1/ZL2 touch controls<br>
+          • Per-architecture APK splits with R8 Full Mode minification &amp; bytecode optimization
+          <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-line);">
+            <strong style="color: var(--text-dark);">Installing outside Play Store?</strong> Android may show an <em>"Install unknown apps"</em> or Play Protect prompt because Cubiq is distributed directly via open-source GitHub Releases. Only download from this site or the official GitHub repo.
+          </div>
         </div>
       </div>
     </div>
@@ -2267,7 +2259,7 @@ footer {
     <div class="footer-links">
       <a href="#home">HOME</a>
       <a href="#screenshots">SCREENSHOTS</a>
-      <a href="#profile">PROFILES</a>
+      <a href="#setup">SETUP GUIDE</a>
       <a href="#features">FEATURES</a>
       <a href="#download">DOWNLOAD</a>
       <a href="https://discord.gg/MhFXwbpyrc" target="_blank" rel="noopener noreferrer">DISCORD</a>
@@ -2321,7 +2313,42 @@ window.addEventListener('pointerdown', function() {
 const fallbackClickAudio = new Audio(CLICK_SOUND_DATA);
 fallbackClickAudio.preload = 'auto';
 
+function isSoundEnabled() {
+  try {
+    return localStorage.getItem('cubiq_sound') !== 'off';
+  } catch(e) {
+    return true;
+  }
+}
+
+const soundToggle = document.getElementById('soundToggle');
+const soundIcon = document.getElementById('soundIcon');
+
+function applySoundState(enabled) {
+  if (soundIcon) soundIcon.textContent = enabled ? '🔊' : '🔇';
+  if (soundToggle) {
+    soundToggle.title = enabled ? 'Mute UI click sound' : 'Unmute UI click sound';
+    soundToggle.setAttribute('aria-pressed', String(enabled));
+  }
+  try {
+    localStorage.setItem('cubiq_sound', enabled ? 'on' : 'off');
+  } catch(e) {}
+}
+
+applySoundState(isSoundEnabled());
+
+if (soundToggle) {
+  soundToggle.addEventListener('click', function(e) {
+    e.preventDefault();
+    const next = !isSoundEnabled();
+    applySoundState(next);
+    if (next) playMinecraftClick();
+    showToast(next ? 'UI click sound ON' : 'UI click sound MUTED');
+  });
+}
+
 function playMinecraftClick() {
+  if (!isSoundEnabled()) return;
   const ctx = getAudioContext();
   if (ctx && ctx.state === 'suspended') {
     ctx.resume();
@@ -2349,7 +2376,8 @@ function playMinecraftClick() {
 
 // Play touch/click sound on any interactive element across the entire website
 document.addEventListener('pointerdown', function(e) {
-  const el = e.target.closest('button, a, summary, input, select, .tab-btn, .screenshot-frame, .avatar-option, .saved-profile-item, .nav-profile-pill, .brand, [onclick]');
+  if (e.target.closest('#soundToggle')) return;
+  const el = e.target.closest('button, a, summary, input, select, .tab-btn, .screenshot-frame, .brand, [onclick]');
   if (el) {
     playMinecraftClick();
   }
@@ -2408,8 +2436,8 @@ if (themeToggle) {
 /* ========================================================
    3. DYNAMIC GITHUB RELEASE VERSION & APK AUTO-SYNC
    ======================================================== */
-const DEFAULT_VERSION = "v1.2.0-beta";
-const DEFAULT_APK_URL = "https://github.com/VivxKumar07/Cubiq-Launcher/releases/download/v1.2.0-beta/Cubiq-1.2.0-beta-arm64-v8a.apk";
+const DEFAULT_VERSION = "v1.2.1";
+const DEFAULT_APK_URL = "https://github.com/VivxKumar07/Cubiq-Launcher/releases/download/v1.2.1/Cubiq-1.2.1-arm64-v8a.apk";
 
 async function syncWithLatestGitHubRelease() {
   try {
@@ -2458,11 +2486,6 @@ async function syncWithLatestGitHubRelease() {
       downloadUrl = `https://github.com/VivxKumar07/Cubiq-Launcher/releases/download/${cleanVersion}/Cubiq-${numericVersion}-arm64-v8a.apk`;
     }
 
-    const phoneBadge = document.getElementById("phoneVersionBadge");
-    if (phoneBadge) {
-      phoneBadge.innerHTML = `<span class="dot"></span> <span class="dynamic-version-tag">${cleanVersion}</span> Active Version`;
-    }
-
     document.querySelectorAll(".btn-download-link").forEach(function(btn) {
       btn.href = downloadUrl;
       btn.setAttribute("target", "_blank");
@@ -2477,14 +2500,9 @@ async function syncWithLatestGitHubRelease() {
       el.textContent = apkName;
     });
 
-    const heroBtn = document.getElementById("heroDownloadBtn");
-    if (heroBtn) {
-      heroBtn.innerHTML = `⬇ DOWNLOAD CUBIQ (<span class="dynamic-version-tag">${cleanVersion}</span>)`;
-    }
-
-    const dlHeading = document.getElementById("downloadPanelHeading");
-    if (dlHeading) {
-      dlHeading.innerHTML = `CUBIQ LAUNCHER <span class="dynamic-version-tag">${cleanVersion}</span>`;
+    const releaseNotesLink = document.getElementById("releaseNotesLink");
+    if (releaseNotesLink && release.html_url) {
+      releaseNotesLink.href = release.html_url;
     }
 
     console.log(`[Cubiq] Successfully synced with GitHub Release: ${cleanVersion} -> ${downloadUrl}`);
@@ -2581,146 +2599,22 @@ function showToast(msg) {
 }
 
 /* ========================================================
-   8. OFFLINE PROFILE MANAGER (LOGIC FROM IMAGE 2)
+   8. KEYBOARD ACCESSIBILITY FOR LIGHTBOX TRIGGERS
    ======================================================== */
-const PROFILES_STORAGE_KEY = 'cubiq_saved_profiles';
-const ACTIVE_PROFILE_KEY = 'cubiq_active_profile_id';
+document.querySelectorAll('.screenshot-frame').forEach(function(frame) {
+  frame.setAttribute('role', 'button');
+  frame.setAttribute('tabindex', '0');
+});
 
-let selectedAvatar = 'steve';
-
-function getSavedProfiles() {
-  try {
-    const raw = localStorage.getItem(PROFILES_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch(e) {
-    return [];
-  }
-}
-
-function saveProfiles(profiles) {
-  try {
-    localStorage.setItem(PROFILES_STORAGE_KEY, JSON.stringify(profiles));
-  } catch(e) {}
-}
-
-function getActiveProfileId() {
-  try {
-    return localStorage.getItem(ACTIVE_PROFILE_KEY);
-  } catch(e) {
-    return null;
-  }
-}
-
-function setActiveProfileId(id) {
-  try {
-    localStorage.setItem(ACTIVE_PROFILE_KEY, id);
-  } catch(e) {}
-  renderProfiles();
-}
-
-function renderProfiles() {
-  const list = document.getElementById('savedProfilesList');
-  if (!list) return;
-
-  const profiles = getSavedProfiles();
-  const activeId = getActiveProfileId();
-
-  if (profiles.length === 0) {
-    list.innerHTML = '<div class="profile-empty">No profiles yet. Create your first profile!</div>';
-    return;
-  }
-
-  list.innerHTML = profiles.map(function(p) {
-    const isActive = p.id === activeId;
-    return `
-      <div class="saved-profile-item ${isActive ? 'active' : ''}">
-        <div class="saved-profile-user">
-          <img src="assets/avatars/${p.avatar}.png" alt="${escapeHtml(p.username)}">
-          <div>
-            <div class="saved-profile-name">${escapeHtml(p.username)}</div>
-            <div class="saved-profile-badge">${isActive ? '● ACTIVE PROFILE' : '(Offline)'}</div>
-          </div>
-        </div>
-        <div class="saved-profile-actions">
-          ${!isActive ? `<button class="btn-profile-act btn-profile-select" onclick="setActiveProfileId('${p.id}')">SELECT</button>` : ''}
-          <button class="btn-profile-act btn-profile-del" onclick="deleteProfile('${p.id}')">DELETE</button>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-function initProfiles() {
-  const avatarOptions = document.querySelectorAll('.avatar-option');
-  avatarOptions.forEach(function(opt) {
-    opt.addEventListener('click', function() {
-      avatarOptions.forEach(function(o) { o.classList.remove('selected'); });
-      opt.classList.add('selected');
-      selectedAvatar = opt.dataset.avatar;
-    });
-  });
-
-  const createBtn = document.getElementById('createProfileBtn');
-  const usernameInput = document.getElementById('profileUsernameInput');
-
-  if (createBtn && usernameInput) {
-    createBtn.addEventListener('click', function() {
-      const name = usernameInput.value.trim();
-      if (!name) {
-        showToast('Please enter a username!');
-        usernameInput.focus();
-        return;
-      }
-
-      const newProfile = {
-        id: 'profile-' + Date.now(),
-        username: name,
-        avatar: selectedAvatar,
-        type: 'Offline',
-        createdAt: Date.now()
-      };
-
-      const profiles = getSavedProfiles();
-      profiles.push(newProfile);
-      saveProfiles(profiles);
-      setActiveProfileId(newProfile.id);
-
-      usernameInput.value = '';
-      showToast('Profile "' + name + '" created!');
-    });
-  }
-
-  renderProfiles();
-}
-
-window.deleteProfile = function(id) {
-  let profiles = getSavedProfiles();
-  profiles = profiles.filter(function(p) { return p.id !== id; });
-  saveProfiles(profiles);
-
-  if (getActiveProfileId() === id) {
-    if (profiles.length > 0) {
-      setActiveProfileId(profiles[0].id);
-    } else {
-      try { localStorage.removeItem(ACTIVE_PROFILE_KEY); } catch(e) {}
-      renderProfiles();
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' || e.key === ' ') {
+    const trigger = e.target.closest('.hero-phone, .screenshot-frame');
+    if (trigger) {
+      e.preventDefault();
+      trigger.click();
     }
-  } else {
-    renderProfiles();
   }
-
-  showToast('Profile deleted');
-};
-
-window.setActiveProfileId = setActiveProfileId;
-
-function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
-}
-
-initProfiles();
+});
 
 /* ========================================================
    9. CURRENT YEAR
